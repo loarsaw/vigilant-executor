@@ -1,0 +1,47 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+vigilant-executor
+executor
+
+# Test binary
+*.test
+
+# Output of the go coverage tool
+*.out
+
+# Go workspace file
+go.work
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Config (sensitive)
+configs/*.conf.local
+*.env
+
+# Logs
+*.log
+logs/
+
+# Docker
+.docker/
+
+# Build artifacts
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/

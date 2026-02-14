@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  executor:
+    build: .
+    container_name: vigilant-executor
+    ports:
+      - "3334:3334"
+    volumes:
+      - ./configs/vigilant-executor.conf:/etc/vigilant-executor/vigilant-executor.conf:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - EXECUTOR_CONFIG_PATH=/etc/vigilant-executor/vigilant-executor.conf
+    depends_on:
+      - db
+    restart: unless-stopped
+    networks:
+      - vigilant-executor-network
+
+  db:
+    image: postgres:16-alpine
+    container_name: vigilant-executor-db
+    environment:
+      POSTGRES_DB: vigilant_executor
+      POSTGRES_USER: executor
+      POSTGRES_PASSWORD: ExecutorPass123!
+    ports:
+      - "5433:5432"
+    volumes:
+      - executor_postgres_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - vigilant-executor-network
+
+networks:
+  vigilant-executor-network:
+    driver: bridge
+
+volumes:
+  executor_postgres_data:
